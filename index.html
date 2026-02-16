@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+  <title>Hadiah Spesial 💖</title>
+  <style>
+    /* ===== HALAMAN AWAL (STEP0) ===== */
+    #step0 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #ffebee;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      text-align: center;
+      padding: 20px;
+      transition: opacity 0.6s ease;
+    }
+
+    #step0.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .gif-container {
+      max-width: 85%;
+      max-height: 40vh;
+      margin-bottom: 40px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .gif-container img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(233, 30, 99, 0.2);
+    }
+
+    #readyBtn {
+      background: linear-gradient(135deg, #ff4081, #ff80ab);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 24px;
+      font-weight: bold;
+      padding: 18px 60px;
+      cursor: pointer;
+      font-family: 'Comic Neue', cursive, sans-serif;
+      box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    #readyBtn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #e91e63, #ff4081);
+      z-index: -1;
+      transition: opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    #readyBtn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 25px rgba(233, 30, 99, 0.5);
+    }
+
+    #readyBtn:hover::before {
+      opacity: 1;
+    }
+
+    #readyBtn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .time-container {
+      overflow: visible;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #ffebee;
+      font-family: 'Comic Neue', cursive, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    #step1, #step2, #step3, #step4, #step5 {
+      display: none;
+    }
+
+    #step1 {
+      display: block;
+    }
+
+    .letter, .note-box, .final-box {
+      background: white;
+      padding: 24px;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      max-width: 90%;
+      width: 100%;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto;
+      font-size: 18px;
+      line-height: 1.6;
+      text-align: center;
+      font-family: 'Comic Neue', cursive, sans-serif;
+      position: relative;
+    }
+
+    .letter::before, .note-box::before, .final-box::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 18px solid transparent;
+      border-right: 18px solid transparent;
+      border-bottom: 24px solid white;
+    }
+
+    button {
+      margin-top: 24px;
+      padding: 16px 40px;
+      background: #ff4081;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-weight: bold;
+      width: 80%;
+      max-width: 300px;
+      font-family: 'Comic Neue', cursive, sans-serif; 
+    }
+
+    button:hover {
+      background: #e91e63;
+    }
+
+    #noteBtn {
+      background: #fff0f5;
+      color: #d81b60;
+      border: 2px solid #ffb6c1;
+      font-weight: 600;
+      font-size: 22px;
+      padding: 14px 36px;
+      box-shadow: 0 4px 12px rgba(233, 30, 99, 0.1);
+      transition: all 0.3s ease;
+      width: 88%;
+      max-width: 320px;
+    }
+
+    #noteBtn:hover {
+      background: #ffe0e6;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(233, 30, 99, 0.18);
+    }
+
+    #gift-img {
+      max-width: 80%;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      margin-top: 20px;
+    }
+
+    .caption {
+      margin-top: 16px;
+      font-size: 20px;
+      color: #d81b60;
+    }
+
+    .instruction {
+      font-size: 24px;
+      color: #d81b60;
+      margin-bottom: 20px;
+      line-height: 1.4;
+      text-align: center;
+      font-family: 'Comic Neue', cursive, sans-serif;
+    }
+
+    @media (max-width: 480px) {
+      .instruction { font-size: 20px; margin-bottom: 16px; }
+      .letter, .note-box, .final-box { 
+        padding: 20px 16px;
+        min-height: 180px;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      button { 
+        font-size: 18px;
+        padding: 14px 32px;
+        width: 90%;
+        max-width: 280px;
+      }
+      #step1 img { max-width: 60%; margin-top: 16px; }
+      #noteBtn {
+        font-size: 18px;
+        padding: 12px 30px;
+        width: 90%;
+        max-width: 280px;
+      }
+      .question-text { font-size: 24px; }
+      #readyBtn { font-size: 22px; padding: 16px 50px; }
+      .gif-container { max-height: 35vh; }
+    }
+
+    @media (max-width: 414px) and (min-height: 800px) {
+      body { padding: 30px 15px; }
+    }
+
+#step6 {
+  display: none;
+}
+
+.long-letter {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  max-width: 90%;
+  width: 100%;
+  height: 85vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px;
+  font-family: 'Comic Neue', cursive, sans-serif;
+  position: relative;
+}
+
+.scroll-content {
+  flex: 1;
+  overflow-y: auto;
+  text-align: left;
+  padding-right: 8px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-content::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-content::-webkit-scrollbar-thumb {
+  background: #ffb6c1;
+  border-radius: 3px;
+}
+
+#closeBtn {
+  margin-top: 16px;
+  padding: 14px 32px;
+  background: #ff4081;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 18px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 80%;
+  max-width: 280px;
+  font-family: 'Comic Neue', cursive, sans-serif;
+  align-self: center;
+}
+
+#closeBtn:hover {
+  background: #e91e63;
+  transform: scale(1.03);
+  transition: all 0.2s;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 480px) {
+  .long-letter {
+    height: 80vh;
+    padding: 16px 12px;
+  }
+  .scroll-content {
+    font-size: 15px;
+  }
+  #closeBtn {
+    font-size: 17px;
+    padding: 12px 28px;
+  }
+}
+
+#step7 {
+  display: none;
+  text-align: center;
+}
+
+.time-container {
+  background: white;
+  border-radius: 22px;
+  padding: 28px 20px;
+  max-width: 92%;
+  width: 100%;
+  box-shadow: 0 8px 24px rgba(233, 30, 99, 0.15);
+  font-family: 'Comic Neue', cursive, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.time-container h2 {
+  color: #d81b60;
+  font-size: 24px;
+  margin-bottom: 16px;
+  line-height: 1.3;
+}
+
+.intro-text {
+  font-size: 17px;
+  color: #555;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.time-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.stat-item {
+  background: #fff0f5;
+  border-radius: 14px;
+  padding: 16px 12px;
+  min-width: 80px;
+  box-shadow: 0 3px 10px rgba(233, 30, 99, 0.1);
+  border: 2px solid #ffd1dc;
+}
+
+.stat-item .number {
+  font-size: 28px;
+  font-weight: bold;
+  color: #e91e63;
+  font-family: monospace;
+}
+
+.stat-item .label {
+  font-size: 14px;
+  color: #888;
+  margin-top: 4px;
+}
+
+.memory-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 26px 0;
+}
+
+.card {
+  background: #fef6f8;
+  border-radius: 16px;
+  padding: 18px;
+  border-left: 4px solid #ff4081;
+}
+
+.card.start {
+  border-left-color: #4caf50;
+}
+
+.card.end {
+  border-left-color: #f44336;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.card .location, .card .time {
+  display: block;
+  font-size: 16px;
+  color: #d81b60;
+  margin: 4px 0;
+}
+
+.card .note {
+  font-size: 15px;
+  color: #666;
+  font-style: italic;
+  margin-top: 10px;
+  line-height: 1.4;
+}
+
+#finishBtn {
+  margin-top: 20px;
+  padding: 14px 36px;
+  background: linear-gradient(135deg, #ff4081, #ff80ab);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: 'Comic Neue', cursive, sans-serif;
+  box-shadow: 0 4px 14px rgba(233, 30, 99, 0.3);
+  transition: all 0.3s ease;
+}
+
+#finishBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(233, 30, 99, 0.4);
+  background: linear-gradient(135deg, #e91e63, #ff4081);
+}
+
+@media (max-width: 480px) {
+  .time-container {
+    padding: 22px 16px;
+  }
+  .time-container h2 {
+    font-size: 21px;
+  }
+  .stat-item {
+    min-width: 70px;
+    padding: 14px 10px;
+  }
+  .stat-item .number {
+    font-size: 24px;
+  }
+  .card h3 {
+    font-size: 18px;
+  }
+  .memory-cards {
+    gap: 16px;
+  }
+}
+
+#gift-number-box {
+  display: none;
+}
+
+#gift-number-box {
+  background: white;
+  border-radius: 22px;
+  padding: 28px 22px;
+  max-width: 92%;
+  width: 100%;
+  box-shadow: 0 8px 24px rgba(233, 30, 99, 0.15);
+  font-family: 'Comic Neue', cursive, sans-serif;
+  text-align: center;
+}
+
+#gift-number-box .gift-title {
+  color: #d81b60;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+#gift-number-box .big-number {
+  font-size: 36px;
+  font-weight: bold;
+  color: #e91e63;
+  margin: 12px 0;
+  font-family: monospace;
+}
+
+#gift-number-box .subtitle {
+  color: #888;
+  font-size: 17px;
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+
+.meaning-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 24px 0;
+}
+
+.meaning-card {
+  display: flex;
+  align-items: flex-start;
+  background: #fef6f8;
+  border-radius: 16px;
+  padding: 16px;
+  text-align: left;
+  border-left: 4px solid #ff4081;
+}
+
+.meaning-card .icon {
+  font-size: 24px;
+  margin-right: 12px;
+  min-width: 30px;
+  text-align: center;
+}
+
+.meaning-card .content {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.5;
+}
+
+.meaning-card.luck {
+  border-left-color: #4caf50;
+}
+
+.meaning-card.luck .icon {
+  color: #4caf50;
+}
+
+#gift-number-box .note {
+  font-size: 16px;
+  color: #666;
+  margin: 20px 0;
+  line-height: 1.5;
+}
+
+#gift-number-box .birthday-wish {
+  font-size: 19px;
+  color: #d81b60;
+  margin: 22px 0;
+  line-height: 1.4;
+}
+
+#gift-number-box .signature {
+  font-size: 18px;
+  margin: 20px 0 24px;
+  color: #555;
+  font-style: italic;
+}
+
+/* Tombol di step5 */
+#gift-number-box button {
+  margin-top: 8px;
+  padding: 14px 36px;
+  background: linear-gradient(135deg, #ff4081, #ff80ab);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: 'Comic Neue', cursive, sans-serif;
+  box-shadow: 0 4px 14px rgba(233, 30, 99, 0.3);
+  transition: all 0.3s ease;
+  width: 85%;
+  max-width: 300px;
+}
+
+#gift-number-box button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(233, 30, 99, 0.4);
+}
+
+/* Responsif HP kecil */
+@media (max-width: 480px) {
+  #gift-number-box {
+    padding: 22px 18px;
+  }
+  #gift-number-box .big-number {
+    font-size: 30px;
+  }
+  .meaning-card {
+    padding: 14px;
+  }
+  .meaning-card .content {
+    font-size: 15px;
+  }
+  #gift-number-box .birthday-wish {
+    font-size: 17px;
+  }
+  #gift-number-box .signature {
+    font-size: 16px;
+  }
+}
+
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.1);
+    opacity: 1;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- HALAMAN AWAL (STEP0) -->
+  <div id="step0">
+    <div class="gif-container">
+      <img src="awl.gif" alt="Kotak Ajaib" id="magicGif" />
+    </div>
+    <button id="readyBtn">Are you ready?</button>
+  </div>
+
+  <div id="step1">
+    <p class="instruction">
+      Hi<br>
+      Happy Birthday!! <br>dipencet ya cantik <br>❤️
+    </p>
+    <img src="amplop2.png" alt="Amplop Lucu" id="envelope" />
+  </div>
+
+  <div id="step2">
+    <div class="letter">
+      <p>
+        Hai kamu yang spesial...<br><br>Dear, <br> Shifa Azika Hafsara <br><br>my first love <br><br>
+        Aku punya kejutan manis buat kamu hari ini <br>hari specialmu , Your Birthday! 💕<br><br>
+        Semoga kamu tersenyum saat membacanya.<br><br>
+        Dengan tulus,<br>
+        <strong>[Nando]</strong>
+      </p>
+      <button id="nextBtn">Lihat Hadiahnya →</button>
+    </div>
+  </div>
+
+  <div id="step3">
+    <img src="contoh1.jpg" alt="Hadiah" id="gift-img" />
+    <p class="caption">Ini ya hadiahnya cantik hehehe! ❤️</p>
+    <button id="noteBtn">Ingin tahu maknanya? 💕</button>
+  </div>
+
+  <div id="step4">
+    <div class="note-box">
+      <p>
+        Aku pilih hadiah ini karena...<br><br>
+        Setiap kali kamu melihatnya, aku harap kamu ingat<br>
+        betapa berharganya kamu bagiku.<br><br>
+        Ini bukan cuma soal nominal —<br>
+        tapi simbol dari rasa sayang yang nggak bisa aku ucapkan cukup dengan kata.<br><br>
+        Untuk kamu, yang selalu membuat hariku lebih cerah. ☀️
+      </p>
+      <button id="nextToFinalBtn">Next →</button>
+    </div>
+  </div>
+
+<div id="step5">
+  <div class="gift-number-box">
+    <h2 class="gift-title">Hadiahku untukmu:</h2>
+    <div class="big-number">1.388.888</div>
+    <p class="subtitle">Angka ini penuh doa & makna 💖</p>
+
+    <div class="meaning-cards">
+      <div class="meaning-card">
+        <div class="icon">✨</div>
+        <div class="content">
+          <strong>1</strong> → Satu doa tulus:<br>
+          semoga hidupmu selalu dinaungi kebahagiaan.
+        </div>
+      </div>
+
+      <div class="meaning-card">
+        <div class="icon">😊</div>
+        <div class="content">
+          <strong>3</strong> → Tiga hal yang kuingat:<br>
+          Senyummu, semangatmu, dan kebaikanmu.
+        </div>
+      </div>
+
+      <div class="meaning-card luck">
+        <div class="icon">🌈</div>
+        <div class="content">
+          <strong>888.888</strong> → Delapan keberuntungan:<br>
+          sehat, rezeki lancar, mimpi tercapai, hati tenang,<br>
+          cinta berlimpah, bahagia tanpa batas,<br>
+          damai batin, dan keberkahan di setiap langkah.
+        </div>
+      </div>
+    </div>
+
+    <p class="note">
+      Angka <strong>8</strong> dalam budaya china melambangkan kemakmuran.<br>
+      Semoga hidupmu selalu dipenuhi hal baik,<br>
+      seperti deretan angka ini.
+    </p>
+
+    <p class="birthday-wish">
+      Selamat ulang tahun! 🎉<br>
+      Semoga tahun ini membawamu ke segala kebaikan.
+    </p>
+
+    <div class="signature">
+      <br><strong>yang mendoakanmu,<br>[Nando]</strong>
+    </div>
+
+    <button id="toLongLetterBtn">Baca Pesan Lengkapku 💖</button>
+  </div>
+</div>
+
+<div id="step6">
+  <div class="long-letter">
+    <div class="scroll-content">
+      <p>
+        Dan juga ini kisah tentang kita yang ingin, per tanggal 24 November 2025 adalah hari yang paling kutakuti — saat itu akhirnya datang juga. Itulah takdir yang nggak bisa kita ubah.<br><br>
+
+        Kisah kita lucu ya 😊, Kisah seperti makna dari salah satu lagu favorit kamu yaitu "Rewrite the Stars", They wish they could be together but they dont.aku berharap kita dapat mengubah takdir ini dan melawannya. Tapi dari kita masing-masing merasa mustahil, karena keluarga masing-masing sangatlah agamis.<br><br>
+
+        maafkan aku belum bisa menjadi cowok impianmu , belum bisa menjadi cowok yang perfect untukmu , dan maafkan juga aku belum bisa berkomunikasi yang baik denganmu , memanjakanmu dengan baik , tidak mempunyai waktu untuk mendengar cerita yang kamu ceritakan dengan seluruhnya, tidak bisa menemanimu disaat kamu sedih , tidak bisa menemanimu disampingmu ketika kamu lagi frustasi , capek , stres, dan tidak cukup baik kepadamu , aku merasa kecewa karena tidak bisa membuat mu senang , rasa happy , dan yang kuharap yaitu hanya bisa mendoakanmu supaya bahagia tanpaku - Nando. <br><br>
+
+        aku memang bukan cowo yang sempurna tetapi apapun keinginanmu pada saat itu aku selalu mengusahakannya mendapatkannya ataupun mewujudkannya untukmu , aku tau kekuranganku sehingga aku juga mencintaimu lebih daripada apa yang bisa kuberikan padamu, kau lah cinta pertamaku dan mungkin aku bukan cinta pertamamu tetapi satu yang harus kau tau yaitu aku mencintaimu lebih dari apa yang kita semua bayangkan , tidak bisa ku ungkapkan tetapi aku berharap dimasa depan aku bisa menunjukkannya. <br><br>
+
+        Aku selalu mengingat kenangan-kenangan kita yang indah pada saat itu, dan tak pernah kulupakan sampai detik ini juga. Kenangan saat effort kamu membuat aku makanan yang begitu lezat pada saat aku bekerja, supaya kita bisa liburan ke Batam. Kamu sempat menanyakan, "Apakah makanan yang kamu buat lezat?" Udang madumu itu tidak akan ada duanya — dan tidak akan ada juga dijual di restoran manapun, saking lezatnya. Masih kuingat wanginya.<br><br>
+
+        Kenangan tentang segalanya tentangmu: senyumanmu yang begitu indah, tawamu yang semerdu lagu surga, dan cerita yang kau bawakan kepadaku begitu lucu dan enak didengar. Cintamu bisa kurasakan sekali, dan terima kasih udah sayang aku dengan tulus.<br><br>
+
+        Di saat aku nggak ada duit, kamu membantu aku untuk membayarnya. Di saat aku sedih, kau menenangkanku. Dan saat aku minta maaf karena sudah membuatmu sering marah hanya karena hal sepele, kau masih mau memaafkan aku dengan lapang dada.<br><br>
+
+        Aku juga mengingat kenangan kita di TPL, hanya membeli gong-gong dan es teh maupun kopi, jogging bersamaku, bermain badminton, makan pizza, dan tentunya LONG TRIP bersamamu — sangatlah menyenangkan! Ke pantai, ke gunung, berenang, bernyanyi... Semua hal yang kulakukan bersamamu. Setiap detiknya bersamamu saat itu sangat berharga bagiku, karena kau ada di sampingku.<br><br>
+
+        Aku minta maaf, aku kurang memberikan waktu bersamamu saat LDR. Ini kelalaian aku dalam LDR. Setidaknya, kita masih bisa bertahan sampai aku balik ke Indonesia.<br><br>
+
+        Aku juga akan selalu mengingat kebaikan dan ketulusanmu dalam mencintaiku, yang selalu menemaniku latihan billiard, menghadiri turnamen dari 0 sampai jadi juara. Dan disaat kau nggak sempat pun, kau mampir sebentar hanya untuk hadir — itu membuat hatiku tersentuh. Bukan hanya cuma support yang kau berikan, tapi dorongan untuk jadi juara juga ada di situ. Terima kasih banyak ya. I appreciated it so much. Kehadiranmu selalu membawa berkah.<br><br>
+
+        I Love You Very Much till Nothing hurts as much as not being with you. I miss talking to you. I miss your voice. I miss our conversations. I miss your laugther. I miss how we used to talk every minute of the day. I miss the way you treated me when we first started talking. I just miss you :) , pengen cepat cepat balek indo deh mwhehehehe<br><br>
+
+        i fell in love with someone i can't stop loving. and it's you. <br><br>
+
+
+    </div>
+    <button id="closeBtn">❤️ lanjut, hampir selesai!</button>
+  </div>
+</div>
+
+<div id="step7">
+  <div class="time-container">
+    <h2>Terima kasih untuk waktunya...</h2>
+    <p class="intro-text">
+      Seperti yang kukatakan, setiap detik bersamamu adalah anugerah terindah dalam hidupku.<br>
+      Dan terima kasih sudah menemaniku sejauh itu.
+    </p>
+
+    <div class="time-stats">
+      <div class="stat-item">
+        <div class="number" id="days">0</div>
+        <div class="label">hari</div>
+      </div>
+      <div class="stat-item">
+        <div class="number" id="hours">0</div>
+        <div class="label">jam</div>
+      </div>
+      <div class="stat-item">
+        <div class="number" id="minutes">0</div>
+        <div class="label">menit</div>
+      </div>
+      <div class="stat-item">
+        <div class="number" id="seconds">0</div>
+        <div class="label">detik</div>
+      </div>
+    </div>
+
+    <div class="memory-cards">
+      <div class="card start">
+        <h3>❤️ Awal Kita</h3>
+        <p><strong>13 Januari 2024</strong><br>
+        <span class="location">📍 CQ</span><br>
+        <span class="time">⏰ 11:00 WIB</span></p>
+        <p class="note">"Saat kita saling awkward... dan makan di MR. Blitz 😊"</p>
+      </div>
+
+      <div class="card end">
+        <h3>💔 Akhir Kita</h3>
+        <p><strong>24 November 2025</strong><br>
+        <span class="location">🏠 Rumah masing-masing</span><br>
+        <span class="time">⏰ 02.00 WIB</span></p>
+        <p class="note">"Di tengah malam yang sunyi... kita melepaskan dengan diam, tapi hati menjerit."</p>
+      </div>
+    </div>
+
+<div style="
+  position: relative;
+  margin: 28px auto 20px;
+  max-width: 88%;
+  text-align: center;
+  font-family: 'Comic Neue', cursive, sans-serif;
+  color: #d81b60;
+  font-size: 18px;
+  line-height: 1.6;
+  padding: 20px 0;
+">
+
+    <button id="finishBtn">Selesai 💕</button>
+  </div>
+</div>
+
+  <script>
+    // ===== INTERAKSI HALAMAN AWAL =====
+    document.addEventListener('DOMContentLoaded', () => {
+      const step0 = document.getElementById('step0');
+      const readyBtn = document.getElementById('readyBtn');
+      
+      // Klik tombol "Let's Go!"
+      readyBtn.addEventListener('click', () => {
+        // Animasi button saat diklik
+        readyBtn.style.transform = "scale(0.95)";
+        readyBtn.style.boxShadow = "0 4px 15px rgba(233, 30, 99, 0.3)";
+        
+        // Fade out halaman step0
+        setTimeout(() => {
+          step0.classList.add('hidden');
+          setTimeout(() => {
+            step0.style.display = 'none';
+            document.getElementById('step1').style.display = 'block';
+          }, 600);
+        }, 300);
+      });
+    });
+
+    document.getElementById('envelope').addEventListener('click', () => {
+      document.getElementById('step1').style.display = 'none';
+      document.getElementById('step2').style.display = 'flex';
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      document.getElementById('step2').style.display = 'none';
+      document.getElementById('step3').style.display = 'block';
+    });
+
+    document.getElementById('noteBtn').addEventListener('click', () => {
+      document.getElementById('step3').style.display = 'none';
+      document.getElementById('step4').style.display = 'flex';
+    });
+
+    document.getElementById('nextToFinalBtn').addEventListener('click', () => {
+      document.getElementById('step4').style.display = 'none';
+      document.getElementById('step5').style.display = 'block';
+    });
+
+document.getElementById('toLongLetterBtn').addEventListener('click', () => {
+  document.getElementById('step5').style.display = 'none';
+  document.getElementById('step6').style.display = 'flex';
+});
+
+document.getElementById('closeBtn').addEventListener('click', () => {
+  document.getElementById('step6').style.display = 'none';
+  showTimeSlide();
+});
+
+function animateNumber(elementId, target) {
+  let start = 0;
+  const duration = 1500; 
+  const increment = target / (duration / 16);
+  const element = document.getElementById(elementId);
+  
+  const timer = setInterval(() => {
+    start += increment;
+    if (start >= target) {
+      element.textContent = target.toLocaleString('id-ID');
+      clearInterval(timer);
+    } else {
+      element.textContent = Math.ceil(start).toLocaleString('id-ID');
+    }
+  }, 16);
+}
+
+function showTimeSlide() {
+  document.getElementById('step6').style.display = 'none';
+  document.getElementById('step7').style.display = 'flex';
+  
+  setTimeout(() => {
+    animateNumber('days', 681);
+    animateNumber('hours', 16344);
+    animateNumber('minutes', 980640);
+    animateNumber('seconds', 58838400);
+  }, 300);
+}
+
+document.getElementById('closeBtn').addEventListener('click', () => {
+
+  document.getElementById('step6').style.display = 'none';
+  showTimeSlide();
+});
+
+document.getElementById('finishBtn').addEventListener('click', () => {
+  document.getElementById('step7').style.display = 'none';
+  
+  const finalContainer = document.createElement('div');
+  finalContainer.innerHTML = `
+    <div style="
+      background: white;
+      border-radius: 22px;
+      padding: 30px 20px;
+      max-width: 90%;
+      margin: 0 auto;
+      box-shadow: 0 8px 28px rgba(233, 30, 99, 0.2);
+      font-family: 'Comic Neue', cursive, sans-serif;
+      text-align: center;
+    ">
+      <h2 style="color: #d81b60; font-size: 24px; margin-bottom: 18px;">
+        Sampai jumpa lagi... 💖
+      </h2>
+      <p style="color: #555; font-size: 17px; line-height: 1.5; margin-bottom: 24px;">
+        Kamu selalu punya tempat di hatiku. dan kamu harus selalu ingat jika suatu saat nanti ada yang jahat kepadamu dan mungkin kamu merasa capek dunia tidak adil bagimu , kamu harus mengingat aku ya dan mencariku ya , kamu boleh kapanpun telepon aku, aku akan selalu siap untukmu apapun yang terjadi.
+      </p>
+      
+      <!-- GIF PELUKAN DARI FILE LOKAL -->
+      <img 
+        src="pelukan.gif" 
+        alt="Pelukan Hangat" 
+        style="
+          max-width: 100%;
+          max-height: 220px;
+          border-radius: 12px;
+          box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+          margin-top: 16px;
+          display: block;
+          margin-left: auto;
+          margin-right: auto;
+        "
+      />
+      
+      <p style="color: #888; font-size: 15px; margin-top: 20px; font-style: italic;">
+        (Ini pelukanku untukmu... dari jauh 💕)
+      </p>
+    </div>
+  `;
+
+  document.body.innerHTML = '';
+  document.body.style.background = '#ffebee';
+  document.body.style.display = 'flex';
+  document.body.style.justifyContent = 'center';
+  document.body.style.alignItems = 'center';
+  document.body.style.minHeight = '100vh';
+  document.body.style.padding = '20px';
+  document.body.appendChild(finalContainer);
+});
+  </script>
+</body>
+</html>
